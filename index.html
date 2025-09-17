@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤍 Feliz Cumpleaños Ivan 🤍</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Pantalla 1: Título inicial -->
+    <div id="screen1" class="screen active">
+        <div class="container">
+            <div class="title-container">
+                <h1 class="main-title">
+                    <span class="heart">🤍</span>
+                    REGALITO DE CUMPLEAÑOS
+                    <br>
+                    PARA EL NIÑO MAS HERMOSO
+                    <span class="heart">🤍</span>
+                </h1>
+                <div class="sparkles">
+                    <div class="sparkle">✨</div>
+                    <div class="sparkle">✨</div>
+                    <div class="sparkle">✨</div>
+                    <div class="sparkle">✨</div>
+                    <div class="sparkle">✨</div>
+                </div>
+                <button class="continue-btn" onclick="nextScreen()">
+                    <i class="fas fa-heart"></i> Continuar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla 2: Pregunta sobre el día -->
+    <div id="screen2" class="screen">
+        <div class="container">
+            <div class="question-container">
+                <h2 class="question">¿Cómo la estás pasando hoy bebé? 🥰</h2>
+                <div class="options">
+                    <button class="option-btn" onclick="handleMoodResponse('bien')">
+                        <i class="fas fa-smile"></i> Bien
+                    </button>
+                    <button class="option-btn" onclick="handleMoodResponse('mal')">
+                        <i class="fas fa-frown"></i> Mal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de respuesta "Bien" -->
+    <div id="screen2-bien" class="screen">
+        <div class="container">
+            <div class="response-container">
+                <h2 class="response-text">Yeiiii!!! así es, Me alegra amorcito 😻</h2>
+                <button class="continue-btn" onclick="goToScreen('screen3')">
+                    <i class="fas fa-arrow-right"></i> Continuar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de respuesta "Mal" -->
+    <div id="screen2-mal" class="screen">
+        <div class="container">
+            <div class="response-container">
+                <h2 class="response-text">
+                    Sonríe mi Amor, Tienes que estar Feliiiz Porque es tu dia y es un regalito especial que Dios trajo al mundo un 19 de Septiembre de 2004, Sin saber que ese Niño sería mi Felicidad entera 🤍
+                </h2>
+                <button class="continue-btn" onclick="showRetryMessage()">
+                    <i class="fas fa-heart"></i> Continuar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de reintentar -->
+    <div id="screen2-retry" class="screen">
+        <div class="container">
+            <div class="response-container">
+                <h2 class="response-text">Ahora, empecemos de nuevo</h2>
+                <button class="continue-btn" onclick="goToScreen('screen2')">
+                    <i class="fas fa-redo"></i> Empezar de nuevo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla 3: Contraseña -->
+    <div id="screen3" class="screen">
+        <div class="container">
+            <div class="password-container">
+                <h2 class="password-title">Para Desbloquear Mi regalito, debes poner la contraseña correcta....</h2>
+                <div class="lock-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <button class="continue-btn" onclick="goToScreen('screen4')">
+                    <i class="fas fa-key"></i> Ingresar Contraseña
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla 4: Pregunta de fecha -->
+    <div id="screen4" class="screen">
+        <div class="container">
+            <div class="date-container">
+                <h2 class="date-question">¿Cuándo es nuestro día?</h2>
+                <input type="text" id="dateInput" class="date-input" placeholder="Escribe la fecha aquí...">
+                <button class="submit-btn" onclick="checkDate()">
+                    <i class="fas fa-check"></i> Verificar
+                </button>
+                <div id="dateError" class="error-message" style="display: none;">
+                    Incorrecto amorcito, Intenta de nuevo, se que lo sabes!!!! 😠
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla 5: Caja de regalo -->
+    <div id="screen5" class="screen">
+        <div class="container">
+            <div class="gift-container">
+                <h2 class="gift-instruction">Desliza la punta del lazo para abrir la caja</h2>
+                <div class="gift-box" id="giftBox">
+                    <div class="box-top" id="boxTop">
+                        <div class="ribbon" id="ribbon">
+                            <div class="bow" id="bow">🎀</div>
+                        </div>
+                    </div>
+                    <div class="box-bottom"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla 6: Carta y globos -->
+    <div id="screen6" class="screen">
+        <div class="container">
+            <div class="letter-container" id="letterContainer">
+                <div class="heart-letter" id="heartLetter">
+                    <p>¡Holi, mi amor lindo! Sorpresa baby.. Como te prometi, Te hice este pequeño regalo de cumpleaños, espero que te guste ✨</p>
+                </div>
+            </div>
+            <div class="balloons-container" id="balloonsContainer" style="display: none;">
+                <div class="balloon" data-message="Hoy celebro no solo el día en que llegaste a este mundo, lo cual fue lo el regalo más hermoso de Dios, sino también el increíble Hombre que eres mi amor 🤍" onclick="popBalloon(this)">🎈</div>
+                <div class="balloon" data-message="Admiro tanto lo mucho que Te esfuerzas y nunca te rindes hasta conseguir lo que quieres, eres tan fuerte ✨" onclick="popBalloon(this)">🎈</div>
+                <div class="balloon" data-message="Eres mi motivación y mi ejemplo a seguir siempre, Algún día espero ser tan fuerte e inteligente como tú Mi vida 🤍" onclick="popBalloon(this)">🎈</div>
+                <div class="balloon" data-message="Tienes Un corazón tan hermoso y tan puro, me haces sentir La mujer más amada y feliz de mundo, Gracias a Dios por cruzarte en mi vida ✨" onclick="popBalloon(this)">🎈</div>
+                <div class="balloon" data-message="Cada momento a tu lado es muy único y especial para mí, mi felicidad es estar contigo, cuando estoy contigo todo se congela Y quisiera que se quedará así para siempre 🤍" onclick="popBalloon(this)">🎈</div>
+                <div class="balloon" data-message="Gracias por ser quien eres, Amorcito. que sin importar el tiempo que pase o lo mucho que crezcas, que siempre sigas siendo ese Niño Tan amoroso y tan alegre, que siempre brilles asi de lindo como lo has hecho Hasta ahora ✨" onclick="popBalloon(this)">🎈</div>
+            </div>
+            <div class="balloon-message" id="balloonMessage" style="display: none;"></div>
+            <button class="continue-btn" id="continueAfterBalloons" style="display: none;" onclick="goToScreen('screen7')">
+                <i class="fas fa-arrow-right"></i> Continuar
+            </button>
+        </div>
+    </div>
+
+    <!-- Pantalla 7: Sobre de carta con música -->
+    <div id="screen7" class="screen">
+        <div class="container">
+            <div class="envelope-container">
+                <div class="envelope" id="envelope" onclick="openEnvelope()">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body"></div>
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h2 class="envelope-instruction">Haz click en el sobre para abrirlo</h2>
+            </div>
+            <div class="letter-content" id="letterContent" style="display: none;">
+                <div class="birthday-letter">
+                    <h2>¡Feliz Cumpleaños Mi Rey! 🥳</h2>
+                    <p>
+                        Deseo que Disfrutes al maximo tu día, y que cada cosa que sueñes y que te propongas se te haga realidad, que Dios te bendiga siempre amor mío y que te dé muchos años más de vida, Que seas muy feliz amor, no solo hoy sino siempree, porque te mereces absolutamente TODO lo que quieras y todo lo bonito del mundo Mi Cielo, Eres mi Vida, y estaré aquí para Ayudarte a cumplir tus sueños y metas, y Decirte lo orgullosa que Estoy de ti mi bebé, eres mi Todo y siempre voy a luchar por darte Todo lo que te mereces y más 🤍, me encantas mucho mi amorcito, te mando muuuchos besitos 💋💋.
+                    </p>
+                    <h3>TE AMO MUCHO MAS DE LO QUE LAS PALABRAS PUEDEN EXPRESAR 🤍😻</h3>
+                </div>
+                <button class="continue-btn" onclick="goToScreen('screen8')">
+                    <i class="fas fa-arrow-right"></i> Continuar
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Pantalla 8: Felices 21 -->
+    <div id="screen8" class="screen">
+        <div class="container">
+            <div class="birthday-message">
+                <h1 class="big-title">¡FELICES 21 AMOR!!</h1>
+                <p class="subtitle">Cada día te pones más guapo y más bueno 💋</p>
+                <div class="dancing-sticker">
+                    <div class="dancing-character">🕺</div>
+                    <div class="sunglasses">😎</div>
+                </div>
+                <button class="continue-btn" onclick="goToScreen('screen9')">
+                    <i class="fas fa-arrow-right"></i> Continuar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla 9: Ramo de flores -->
+    <div id="screen9" class="screen">
+        <div class="container">
+            <div class="flowers-container">
+                <h2 class="flowers-message">Un ramito para el amor de mi vida en su dia ♥️</h2>
+                <div class="flower-bouquet">
+                    <div class="flower">🌻</div>
+                    <div class="flower">🌻</div>
+                    <div class="flower">🌻</div>
+                    <div class="flower">🌻</div>
+                    <div class="flower">🌻</div>
+                </div>
+                <button class="continue-btn" onclick="goToScreen('screen10')">
+                    <i class="fas fa-arrow-right"></i> Continuar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla 10: TE AMO con nombres -->
+    <div id="screen10" class="screen">
+        <div class="container">
+            <div class="love-message">
+                <div class="letter-ivan" data-letter="T">
+                    <span>IVAN</span><span>IVAN</span><span>IVAN</span><span>IVAN</span><span>IVAN</span>
+                    <span>IVAN</span><span>IVAN</span><span>IVAN</span><span>IVAN</span><span>IVAN</span>
+                </div>
+                <div class="letter-ivan" data-letter="E">
+                    <span>IVAN</span><span>IVAN</span><span>IVAN</span><span>IVAN</span><span>IVAN</span>
+                    <span>IVAN</span><span>IVAN</span><span>IVAN</span><span>IVAN</span><span>IVAN</span>
+                </div>
+                <div class="letter-ivan" data-letter=" ">
+                    <span></span>
+                </div>
+                <div class="letter-ivan" data-letter="A">
+                    <span>IVAN</span><span>IVAN</span><span>IVAN</span><span>IVAN</span><span>IVAN</span>
+                    <span>IVAN</span><span>IVAN</span><span>IVAN</span><span>IVAN</span><span>IVAN</span>
+                </div>
+                <div class="letter-ivan" data-letter="M">
+                    <span>IVAN</span><span>IVAN</span><span>IVAN</span><span>IVAN</span><span>IVAN</span>
+                    <span>IVAN</span><span>IVAN</span><span>IVAN</span><span>IVAN</span><span>IVAN</span>
+                </div>
+                <div class="letter-ivan" data-letter="O">
+                    <span>IVAN</span><span>IVAN</span><span>IVAN</span><span>IVAN</span><span>IVAN</span>
+                    <span>IVAN</span><span>IVAN</span><span>IVAN</span><span>IVAN</span><span>IVAN</span>
+                </div>
+            </div>
+            <button class="continue-btn" onclick="goToScreen('screen11')">
+                <i class="fas fa-arrow-right"></i> Continuar
+            </button>
+        </div>
+    </div>
+
+    <!-- Pantalla 11: Pregunta final -->
+    <div id="screen11" class="screen">
+        <div class="container">
+            <div class="final-question">
+                <h2>¿Te gustó El regalo amorcito?</h2>
+                <div class="final-options">
+                    <button class="option-btn" onclick="goToScreen('screen12')">
+                        <i class="fas fa-heart"></i> Si, mucho
+                    </button>
+                    <button class="option-btn" onclick="goToScreen('screen12')">
+                        <i class="fas fa-sad-tear"></i> No, culera ;(
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla 12: Final -->
+    <div id="screen12" class="screen">
+        <div class="container">
+            <div class="final-message">
+                <h2>Gracias por tu atención mi amor</h2>
+                <h3>Fin</h3>
+                <p>estaré esperando tu respuesta En WhatsApp Bebé 💋🤍</p>
+                <div class="hearts-animation">
+                    <div class="heart-float">💖</div>
+                    <div class="heart-float">💕</div>
+                    <div class="heart-float">💗</div>
+                    <div class="heart-float">💝</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
